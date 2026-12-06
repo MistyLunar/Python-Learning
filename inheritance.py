@@ -28,6 +28,7 @@ class Student(Person):
         print(f'我叫{self.name}，我在努力的学习，争取做到{self.grade}年级的第一名')
 
 s1 = Student('李华', 16, '男', '2025001', '初二')
+p1 = Person('张三', 18, '男')
 print(s1.__dict__)
 print(type(s1))
 
@@ -36,3 +37,11 @@ s1.speak('你好')
 print(s1.__dict__)
 
 s1.study()
+
+print(isinstance(s1, Student))
+print(isinstance(p1, Person))
+print(isinstance(s1, Person))
+print(isinstance(p1, Student))
+
+print(issubclass(Student, Person))
+print(issubclass(Person, Student))
