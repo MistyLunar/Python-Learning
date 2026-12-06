@@ -4,8 +4,12 @@ class Person:
 
     def __init__(self, name, age, gender):
         self.name = name
-        self.age = age
         self.gender = gender
+        if age <= Person.max_age:
+            self.age = age
+        else:
+            print(f'年龄超出范围，已经将年龄设置为最大值{Person.max_age}')
+            self.age = Person.max_age
 
     def speak(self, msg):
         print(f'我叫{self.name}，年龄是{self.age}，性别是{self.gender}，我想说：{msg}')
@@ -31,3 +35,6 @@ print(Person.__dict__)
 print(Person.max_age)
 print(p1.max_age)
 print(p2.planet)
+
+p3 = Person('王五', 150, '男')
+print(p3.__dict__)
