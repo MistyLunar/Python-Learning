@@ -20,6 +20,10 @@ class Student(Person):
         self.stu_id = stu_id
         self.grade = grade
 
+    def speak(self, msg):
+        super().speak(msg)
+        print(f'我是学生，我的学号是{self.stu_id}，我正在读{self.grade}，我想说：{msg}')
+
     def study(self):
         print(f'我叫{self.name}，我在努力的学习，争取做到{self.grade}年级的第一名')
 
