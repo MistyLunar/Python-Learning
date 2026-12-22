@@ -67,3 +67,35 @@
 #     print(item)
 
 
+# 进阶：迭代器玩的就是__next__
+from cn2an import an2cn
+class Person:
+    def __init__(self, name, age, gender, address):
+        self.name = name
+        self.age = age
+        self.gender = gender
+        self.address = address
+        self.__index = 0
+        self.__attrs = [name, age, gender, address]
+
+    def __iter__(self):
+        self.__index = 0
+        return self
+
+    def __next__(self):
+        if self.__index >= len(self.__attrs):
+            raise StopIteration
+        value = self.__attrs[self.__index]
+        # 将字符串转为大写
+        if isinstance(value, str):
+            value = value.upper()
+        # 将数字转为汉语形式
+        if isinstance(value, int):
+            value = an2cn(value)
+        self.__index += 1
+        return value
+
+p1 = Person('misty', 18, '男', '上海')
+
+for item in p1:
+    print(item)
