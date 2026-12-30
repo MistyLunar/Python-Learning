@@ -114,3 +114,28 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 #     # 打印最终的结果（按“完成的顺序”获取）
 #     print(result_list)
 #     print('---------end-------------')
+
+
+# 使用 map 方法批量提交任务（注意：map方法本身不阻塞，但读取其返回的生成器对象是阻塞的，并且得到结果的顺序，与任务分配的顺序是一致的）
+# 换一种说法：map方法会把这一批任务提交到进程池里执行，它会立刻返回一个生成器，真正的阻塞发生在：生成器取结果时（如 list(result)
+# def work(n):
+#     print(f'work正在执行任务{n}.........{os.getpid()}')
+#     if n == 1:
+#         time.sleep(15)
+#     elif n == 2:
+#         time.sleep(10)
+#     else:
+#         time.sleep(1)
+#     return f'我是任务{n}的结果'
+#
+# if __name__ == '__main__':
+#     print('---------start-------------')
+#     # 创建一个进程池执行器
+#     executor = ProcessPoolExecutor(3)
+#     # 通过 map 方法批量提交任务（结果按照提交的顺序来）
+#     results = executor.map(work, [1, 2, 3, 4, 5, 6, 7])
+#     # 获取 results 生成器中的内容
+#     print(list(results))
+#     # 等所有任务都完成
+#     executor.shutdown(wait=True)
+#     print('---------end-------------')
